@@ -280,7 +280,7 @@ set( JIT_ARM64_SOURCES
 )
 
 set( JIT_ARMV6_SOURCES
-  # Not supported as JIT target
+  ${JIT_ARM_SOURCES}
 )
 
 set( JIT_S390X_SOURCES
@@ -484,7 +484,7 @@ set( JIT_ARM_HEADERS
 )
 
 set ( JIT_ARMV6_HEADERS
-  # Not supported as JIT target
+  ${JIT_ARM_HEADERS}
 )
 
 set ( JIT_S390X_HEADERS
@@ -742,6 +742,7 @@ if (CLR_CMAKE_TARGET_ARCH_ARM64 OR CLR_CMAKE_TARGET_ARCH_AMD64)
   if (CLR_CMAKE_BUILD_COMMUNITY_ALTJITS EQUAL 1)
     create_standalone_jit(TARGET clrjit_unix_loongarch64_${ARCH_HOST_NAME} OS unix ARCH loongarch64)
     create_standalone_jit(TARGET clrjit_unix_riscv64_${ARCH_HOST_NAME} OS unix ARCH riscv64)
+    create_standalone_jit(TARGET clrjit_unix_armv6_${ARCH_HOST_NAME} OS unix ARCH armv6)
   endif(CLR_CMAKE_BUILD_COMMUNITY_ALTJITS EQUAL 1)
 endif (CLR_CMAKE_TARGET_ARCH_ARM64 OR CLR_CMAKE_TARGET_ARCH_AMD64)
 
