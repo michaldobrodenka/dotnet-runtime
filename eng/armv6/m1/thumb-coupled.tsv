@@ -4,7 +4,7 @@
 # path<TAB>count<TAB>extended regular expression<TAB>why it matters for A32
 #
 # Runtime code. linux-arm builds all of it; armv6 builds the ARMv6 code below in its place,
-# apart from the thunks (M7) and the code that also works for A32: the funclet calls, the
+# apart from the code that also works for A32: the funclet calls, the
 # Thumb-bit asserts and the r7 frame pointer of the helpers.
 src/coreclr/nativeaot/Runtime/CommonMacros.h	1	define THUMB_CODE 1	code pointers carry the Thumb bit on TARGET_ARM
 src/coreclr/nativeaot/Runtime/CommonMacros.inl	2	THUMB_CODE	PCODEToPINSTR/PINSTRToPCODE clear and set the Thumb bit
@@ -12,7 +12,8 @@ src/coreclr/nativeaot/Runtime/RuntimeInstance.cpp	1	startAddress \+ 1; // Set th
 src/coreclr/nativeaot/Runtime/MiscHelpers.cpp	7	GetThumb2	RhGetCodeTarget decodes Thumb-2 MOVW/MOVT, BL and LDR PC stubs
 src/coreclr/nativeaot/Runtime/unix/UnixNativeCodeManager.cpp	11	defined\(TARGET_ARM\)|ifdef TARGET_ARM$	prolog/epilog matchers and Thumb-bit asserts decode Thumb-2 encodings
 src/coreclr/nativeaot/Runtime/ThunksMapping.cpp	2	0xc000f8df|0xf000f8df	interop thunks are generated as Thumb-2 ldr.w
-src/coreclr/nativeaot/System.Private.CoreLib/src/System/Runtime/ThunkPool.cs	5	ThumbBit	managed thunk pool sets and clears the Thumb bit
+src/coreclr/nativeaot/Runtime/ThunksMapping.cpp	2	0xe59fc000|0xe59ff000	ARMv6 interop thunks are generated as A32 ldr
+src/coreclr/nativeaot/System.Private.CoreLib/src/System/Runtime/ThunkPool.cs	8	ThumbBit	managed thunk pool sets and clears the Thumb bit, which it takes from the address of a method, so that ARMv6 has none
 src/coreclr/nativeaot/Runtime/arm/DispatchResolve.S	1	orr[[:space:]]+r12, r0, #1	interface dispatch sets the Thumb bit on the resolved target
 src/coreclr/runtime/arm/EHHelpers.S	2	^[[:space:]]+blx[[:space:]]+r[0-9]+	funclet calls take the instruction set from bit 0 of handler addresses, which PINSTRToPCODE sets on Thumb-2 only
 src/coreclr/nativeaot/Runtime/StackFrameIterator.cpp	1	\(\(PTR_uint8_t\)controlPC\) - 2\)	return addresses are moved back by a 16-bit Thumb instruction
